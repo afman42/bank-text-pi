@@ -8,6 +8,8 @@ ENTRY_TEXT = "2:03 A.M. and it's your checking account: $89 just left for a glow
 def validate(text):
     if "\n" in text or not 1 <= len(text) < 180:
         raise ValueError("entry must be a single line under 180 characters")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if not text.startswith("2:03 A.M."):
         raise ValueError("entry must start with '2:03 A.M.'")
     for token in ("$89", "bidet", "rent"):
